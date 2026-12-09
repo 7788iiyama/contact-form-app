@@ -12,5 +12,5 @@ class ContactTag extends Model
     protected $fillable = [
         'contact_id',
         'log_id',
-    ]
+    ];
 }

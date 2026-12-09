@@ -47,8 +47,6 @@ class ContactController extends Controller
         ? Tag::whereIn('id', (array) $request->tag_ids)->get()
         : collect(); // 空のコレクション
 
-        // dd($tags);
-
         return view('contact.confirm', [
             'validated' => $validated,
             'category' => $category,
@@ -71,18 +69,14 @@ class ContactController extends Controller
             'detail',
         ]);
 
-        // dd($contact);
         $createdContact =Contact::create($contact);
         $tagIds = $contact['tag_ids'] ?? [];
         $createdContact->tags()->attach($tagIds);
-        // $createdContact->tags()->attach($contact->tag_ids);
-        // ContactTag::create($contact);
 
         return redirect('/thanks');
     }
 
     public function thanks() {
-        // dd('test');
         return view('contact.thanks');
     }
 

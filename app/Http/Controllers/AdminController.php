@@ -12,10 +12,8 @@ class AdminController extends Controller
 {
     public function index() {
         $categories = Category::all();
-        // dd($categories);
         $contacts = Contact::simplePaginate(7);
         $tags = Tag::all();
-        // dd($categories);
         return view('admin.index', [
             'categories' => $categories,
             'contacts' => $contacts,

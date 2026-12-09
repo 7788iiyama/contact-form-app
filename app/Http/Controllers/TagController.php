@@ -13,11 +13,6 @@ class TagController extends Controller
     }
 
     public function store(StoreTagRequest $request) {
-        // $validated = $request->validate([
-        //     'name' => ['required'],
-        // ]);
-        // dd($validated);
-        // dd('store');
         Tag::create($request->validated());
         return redirect('/admin');
     }
