@@ -20,15 +20,8 @@ class ContactController extends Controller
      */
     public function index(IndexContactRequest $request)
     {
-        // $tasks = Contact::all();			//taskテーブルの全レコード
 
-        // return response()->json([
-        //     'data' => $tasks			//レスポンスデータ
-        // ], 200);						//成功時のレスポンスは200
-
-        // dd($request);
         $validated = $request->validated();
-        // dd($validated);
 
         $query = Contact::query()->with(['category', 'tags']);
 
@@ -60,10 +53,7 @@ class ContactController extends Controller
         // 1ページあたりの件数（デフォルト: 20, 最大: 100）
         $perPage = $validated['per_page'] ?? 20;
 
-        $contacts = $query
-            ->latest()
-            ->paginate($perPage);
-
+        $contacts = $query->latest()->paginate($perPage);
 
         return response()->json([
             'data' => ContactResource::collection($contacts->items()),

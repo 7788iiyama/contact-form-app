@@ -38,7 +38,6 @@ class ContactController extends Controller
             'tag_ids',
             'detail',
         ]);
-        // dd(Category::ALL());
 
         // dd($validated);
         $category = Category::find($request->category_id);

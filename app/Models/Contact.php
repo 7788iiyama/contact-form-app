@@ -31,7 +31,6 @@ class Contact extends Model
         return $this->belongsTo(Category::class);
     }
 
-    // 作成中
     public function scopeKeywordSearch($query, $keyword)
     {
       if (!empty($keyword)) {
@@ -54,7 +53,6 @@ class Contact extends Model
 
     public function scopeCategorySearch($query, $category_id)
     {
-      // dd($query);
       if (!empty($category_id)) {
         $query->where('category_id', $category_id);
       }

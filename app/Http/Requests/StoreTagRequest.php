@@ -22,7 +22,6 @@ class StoreTagRequest extends FormRequest
      */
     public function rules(): array
     {
-        // dd('req');
         return [
             'name' => [
                 'required',

@@ -17,7 +17,6 @@ trait PasswordValidationRules
         return [
             'required',
             'string',
-            // Password::default(),
             Password::min(8),
             'confirmed'
         ];
